@@ -11,6 +11,7 @@ for intel X710 NIC disable i40evf driver
 			      blacklist i40evf
 ### Steps:
 ### enable SRIOV and Vitualization in BIOS
+
 /etc/default/grub
 GRUB_CMDLINE_LINUX="intel_iommu=on"
 #sudo grub-mkconfig
