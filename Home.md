@@ -14,6 +14,8 @@ for intel X710 NIC disable i40evf driver
 
 File: /etc/default/grub
 
+***
+
 * GRUB_CMDLINE_LINUX="intel_iommu=on"
 * #sudo grub-mkconfig
 * echo ‘8’ >  /sys/class/net/enp129s0f3/device/sriov_numvfs <Use your Interface Name instead of enp129s0f3>
@@ -29,6 +31,8 @@ File: /etc/default/grub
 >     vf 6 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
 >     vf 7 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
 
+***
+
 File: /etc/nova/nova.conf
 
 ***
@@ -42,10 +46,20 @@ File: /etc/nova/nova.conf
 
 * restart nova-compute
 
+***
+
 File: /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+
+***
+
 `physical_interface_mappings = sriovnet:enp129s0f3`
 
+***
+
 File: /etc/neutron/plugins/ml2/ml2_conf.ini
+
+***
+
 `mechanism_drivers = sriovnicswitch,linuxbridge`
 `[ml2_type_flat]`
 `flat_networks = provider,nat,sriovnet`
@@ -54,7 +68,12 @@ File: /etc/neutron/plugins/ml2/ml2_conf.ini
 
 * restart neutron-server
 
-`File: /etc/neutron/plugins/ml2/sriov_agent.ini`
+***
+
+File: /etc/neutron/plugins/ml2/sriov_agent.ini
+
+***
+
 `[securitygroup]`
 `firewall_driver = neutron.agent.firewall.NoopFirewallDriver`
 `[sriov_nic]`
