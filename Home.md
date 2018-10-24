@@ -31,12 +31,12 @@ File: /etc/default/grub
 
 File: /etc/nova/nova.conf
 
-* [DEFAULT]
-scheduler_default_filters = RetryFilter, AvailabilityZoneFilter, RamFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter
-scheduler_available_filters = nova.scheduler.filters.all_filters
+`* [DEFAULT]`
+`scheduler_default_filters = RetryFilter, AvailabilityZoneFilter, RamFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter`
+`scheduler_available_filters = nova.scheduler.filters.all_filters`
 
-* [pci]
-passthrough_whitelist = { "devname": "enp129s0f3", "physical_network": "sriovnet"}
+`* [pci]`
+`passthrough_whitelist = { "devname": "enp129s0f3", "physical_network": "sriovnet"}`
 
 * restart nova-compute
 
