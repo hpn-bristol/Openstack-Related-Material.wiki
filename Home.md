@@ -31,33 +31,33 @@ File: /etc/default/grub
 
 File: /etc/nova/nova.conf
 
-`* [DEFAULT]`
+`[DEFAULT]`
 `scheduler_default_filters = RetryFilter, AvailabilityZoneFilter, RamFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter`
 `scheduler_available_filters = nova.scheduler.filters.all_filters`
 
-`* [pci]`
+`[pci]`
 `passthrough_whitelist = { "devname": "enp129s0f3", "physical_network": "sriovnet"}`
 
 * restart nova-compute
 
 File: /etc/neutron/plugins/ml2/linuxbridge_agent.ini
-* physical_interface_mappings = sriovnet:enp129s0f3
+`physical_interface_mappings = sriovnet:enp129s0f3`
 
 File: /etc/neutron/plugins/ml2/ml2_conf.ini
-* mechanism_drivers = sriovnicswitch,linuxbridge
-* [ml2_type_flat]
-* flat_networks = provider,nat,sriovnet
-* [ml2_type_vlan]
-* network_vlan_ranges = sriovnet:5:4000
+`mechanism_drivers = sriovnicswitch,linuxbridge`
+`[ml2_type_flat]`
+`flat_networks = provider,nat,sriovnet`
+`[ml2_type_vlan]`
+`network_vlan_ranges = sriovnet:5:4000`
 
 * restart neutron-server
 
-File: /etc/neutron/plugins/ml2/sriov_agent.ini
-* [securitygroup]
-* firewall_driver = neutron.agent.firewall.NoopFirewallDriver
-* [sriov_nic]
-* physical_device_mappings = sriovnet:enp129s0f3
-* exclude_devices =
+`File: /etc/neutron/plugins/ml2/sriov_agent.ini`
+`[securitygroup]`
+`firewall_driver = neutron.agent.firewall.NoopFirewallDriver`
+`[sriov_nic]`
+`physical_device_mappings = sriovnet:enp129s0f3`
+`exclude_devices =`
 
 * install neutron-sriov agent or restart service neutron-sriov-agent
 
