@@ -19,15 +19,15 @@ File: /etc/default/grub
 * echo ‘8’ >  /sys/class/net/enp129s0f3/device/sriov_numvfs <Use your Interface Name instead of enp129s0f3>
 * $ ip link show enp129s0f3 
 * enp129s0f3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop master brq5347b035-6e portid 3cfdfeb0fc93 state DOWN mode DEFAULT group default qlen 1000
-    link/ether 3c:fd:fe:b0:fc:93 brd ff:ff:ff:ff:ff:ff
-    vf 0 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 1 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 2 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 3 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 4 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 5 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 6 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
-    vf 7 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+    > link/ether 3c:fd:fe:b0:fc:93 brd ff:ff:ff:ff:ff:ff
+>     vf 0 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 1 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 2 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 3 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 4 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 5 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 6 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
+>     vf 7 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
 
 File: /etc/nova/nova.conf
 
@@ -40,10 +40,10 @@ passthrough_whitelist = { "devname": "enp129s0f3", "physical_network": "sriovnet
 
 * restart nova-compute
 
-* File: /etc/neutron/plugins/ml2/linuxbridge_agent.ini
-physical_interface_mappings = sriovnet:enp129s0f3
+File: /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+* physical_interface_mappings = sriovnet:enp129s0f3
 
-* File: /etc/neutron/plugins/ml2/ml2_conf.ini
+File: /etc/neutron/plugins/ml2/ml2_conf.ini
 * mechanism_drivers = sriovnicswitch,linuxbridge
 * [ml2_type_flat]
 * flat_networks = provider,nat,sriovnet
@@ -52,7 +52,7 @@ physical_interface_mappings = sriovnet:enp129s0f3
 
 * restart neutron-server
 
-* File: /etc/neutron/plugins/ml2/sriov_agent.ini
+File: /etc/neutron/plugins/ml2/sriov_agent.ini
 * [securitygroup]
 * firewall_driver = neutron.agent.firewall.NoopFirewallDriver
 * [sriov_nic]
