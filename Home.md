@@ -12,9 +12,8 @@ for intel X710 NIC disable i40evf driver
 ### Steps:
 ### enable SRIOV and Vitualization in BIOS
 
-File: /etc/default/grub
+**File: /etc/default/grub**
 
-***
 
 * GRUB_CMDLINE_LINUX="intel_iommu=on"
 * #sudo grub-mkconfig
@@ -31,11 +30,9 @@ File: /etc/default/grub
 >     vf 6 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
 >     vf 7 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
 
-***
 
-File: /etc/nova/nova.conf
+**File: /etc/nova/nova.conf**
 
-***
 
 `[DEFAULT]`
 `scheduler_default_filters = RetryFilter, AvailabilityZoneFilter, RamFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter`
@@ -46,19 +43,15 @@ File: /etc/nova/nova.conf
 
 * restart nova-compute
 
-***
 
-File: /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+**File: /etc/neutron/plugins/ml2/linuxbridge_agent.ini**
 
-***
 
 `physical_interface_mappings = sriovnet:enp129s0f3`
 
-***
 
-File: /etc/neutron/plugins/ml2/ml2_conf.ini
+**File: /etc/neutron/plugins/ml2/ml2_conf.ini**
 
-***
 
 `mechanism_drivers = sriovnicswitch,linuxbridge`
 `[ml2_type_flat]`
