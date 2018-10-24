@@ -13,6 +13,7 @@ for intel X710 NIC disable i40evf driver
 ### enable SRIOV and Vitualization in BIOS
 
 /etc/default/grub
+
 GRUB_CMDLINE_LINUX="intel_iommu=on"
 #sudo grub-mkconfig
 echo ‘8’ >  /sys/class/net/enp129s0f3/device/sriov_numvfs <Use your Interface Name instead of enp129s0f3>
