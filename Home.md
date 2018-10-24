@@ -1,6 +1,6 @@
-Openstack SRIOV Enablement in Intel X710 NIC
+# Openstack SRIOV Enablement in Intel X710 NIC
 
-To enable SDN Assist, we are unable to enable SRIOV in our Openstack infrastructure.
+## To enable SDN Assist, we are unable to enable SRIOV in our Openstack infrastructure.
 
 NIC: Intel X710
 Openstack Version : Pike
@@ -9,8 +9,8 @@ for intel X710 NIC disable i40evf driver
 	blacklist the driver: /lib/modprobe.d/blacklist_linux_4.4.0-131-generic.conf
 			 add: #i40evf driver
 			      blacklist i40evf
-Steps:
-enable SRIOV and Vitualization in BIOS
+### Steps:
+### enable SRIOV and Vitualization in BIOS
 /etc/default/grub
 GRUB_CMDLINE_LINUX="intel_iommu=on"
 #sudo grub-mkconfig
@@ -28,6 +28,7 @@ enp129s0f3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop master brq5347b035-6e port
     vf 7 MAC 00:00:00:00:00:00, spoof checking on, link-state auto
 
 /etc/nova/nova.conf
+
 [DEFAULT]
 scheduler_default_filters = RetryFilter, AvailabilityZoneFilter, RamFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter
 scheduler_available_filters = nova.scheduler.filters.all_filters
