@@ -31,6 +31,8 @@ File: /etc/default/grub
 
 File: /etc/nova/nova.conf
 
+***
+
 `[DEFAULT]`
 `scheduler_default_filters = RetryFilter, AvailabilityZoneFilter, RamFilter, ComputeFilter, ComputeCapabilitiesFilter, ImagePropertiesFilter, ServerGroupAntiAffinityFilter, ServerGroupAffinityFilter, PciPassthroughFilter`
 `scheduler_available_filters = nova.scheduler.filters.all_filters`
