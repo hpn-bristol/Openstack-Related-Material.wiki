@@ -61,11 +61,9 @@ for intel X710 NIC disable i40evf driver
 
 * restart neutron-server
 
-***
 
-File: /etc/neutron/plugins/ml2/sriov_agent.ini
+**File: /etc/neutron/plugins/ml2/sriov_agent.ini**
 
-***
 
 `[securitygroup]`
 `firewall_driver = neutron.agent.firewall.NoopFirewallDriver`
